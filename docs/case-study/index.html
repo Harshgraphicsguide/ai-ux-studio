@@ -19,16 +19,38 @@ section{padding:clamp(38px,6vw,84px) 0;border-bottom:1px solid #cdd0da}.split,.c
 #live summary{cursor:pointer;color:#2944ca;font-weight:600}
 #live pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 Inter,Arial,sans-serif}
 @media(max-width:760px){.captures{grid-template-columns:1fr;max-width:410px;margin:16px auto 32px;gap:10px}}
+section, [id]{scroll-margin-top:24px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0}
+.steps li{border-top:1px solid #a9afbf;padding-top:16px;margin:0;font-size:16px}
+.steps b{display:block;margin-bottom:6px;color:#3046be}
+.route{background:#1c202b;color:white;border-radius:20px;padding:clamp(20px,3vw,38px);margin:28px 0}
+.route ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:52px;margin:0}
+.route li{position:relative;line-height:1.55;font-size:16px;color:#e2e6f1;margin:0}
+.route b{display:block;color:white;font-size:20px;margin:9px 0}
+.route small{color:#b0c0ff}
+.route li+li:before{content:"→";position:absolute;left:-40px;top:28px;color:#b0c0ff;font-size:24px}
+.route figcaption{color:#e2e6f1;border-top:1px solid #555c70;margin:24px 0 0;padding-top:16px}
+.route strong{color:white}
+#sdk code{overflow-wrap:anywhere;font-size:.91em;color:#293eb0}
+#sdk summary{cursor:pointer;color:#2944ca;font-weight:600;padding:14px 0}
+#sdk details{border-bottom:1px solid #cdd0da}
+summary:focus-visible{outline:3px solid #994516;outline-offset:3px}
+@media(max-width:850px){.steps,.route ol{grid-template-columns:1fr}.steps{gap:18px}.route li+li:before{content:"↓";left:0;top:-44px}}
 </style></head><body>
-<header><b>AI UX Studio</b><nav><a href="#decisions">Decisions</a><a href="#live">Live review</a><a href="#evidence">Evidence</a><a href="../index.html">Open Studio ↗</a></nav></header>
+<header><b>AI UX Studio</b><nav><a href="#decisions">Design</a><a href="#development">Development</a><a href="#architecture">Architecture</a><a href="#sdk">SDK</a><a href="#live">Live review</a><a href="#evidence">Evidence</a><a href="../index.html">Open Studio ↗</a></nav></header>
 <main>
 <section class="cover"><div><small>Product design &amp; development · Harsh Joshi</small>
 <h1>What does<br><em>“Continue”</em> do?</h1>
 <p>On this checkout screen, it places an order. In the first local review, the AI spotted the ambiguous label. It also assumed the shopper would be charged immediately. Only one of those claims came from the brief.</p>
 <p>I built AI UX Studio to help designers tell the difference before acting on a recommendation.</p></div>
 <figure class="paper"><img src="checkout.png" alt="Fictional Folio checkout with two items, a total of $24 and a Continue button"></figure></section>
-<section id="decisions"><div class="columns"><div><small>01 / The task</small><h2>One screen, one decision</h2><p>A designer preparing for critique needs a specific risk to investigate. For a founder or a small team without a second reviewer, a convincing explanation can be hard to challenge.</p></div>
-<div><h3>My working hypothesis</h3><p>Showing the source text beside each finding would make it easier to question the advice. I explored the guest and wallet entry points and chose guest access so a reviewer can try the task without setting up an extension.</p><p>That choice limits the AI to text. It also makes the boundary between the brief and the screenshot a design decision.</p></div></div>
+<section id="decisions"><small>01 / Design process</small><h2>One screen, one decision</h2>
+<p>I wanted a designer working alone to leave a critique with one change worth testing. My hypothesis was that showing the exact words behind a recommendation would make it easier to challenge the AI.</p>
+<ol class="steps">
+<li><b>01 · Explore access</b>I walked through guest and wallet onboarding. Guest access let a reviewer try checkout without installing an extension. It limited the model to written input.</li>
+<li><b>02 · Map the task</b>I sketched the path from draft to review and mapped what happens if access fails or a reply stops. That led to a text preview, explicit submission and a way to keep working after an error.</li>
+<li><b>03 · Prototype the brief</b>I paired the notes with a local image. A still screenshot shows the button label. Only the designer can supply the missing detail about what happens after a tap.</li>
+</ol>
 <figure><a href="brief.png"><img src="brief.png" alt="Desktop brief with the local checkout image, goal, audience, screen type and description"></a><figcaption>01 / Saved-response test environment. The designer can enlarge the local image while describing the interaction that a still image cannot show.</figcaption></figure>
 <div class="columns"><div><h3>Before sending</h3><p>Start with a sample or write four fields. Preview text reveals the instructions and the exact brief. The screenshot stays in the tab. The person reviewing the design has to describe any relevant visual details.</p></div>
 <div><h3>After sending</h3><p>Inspect the highest-priority finding, compare its evidence with the brief, then edit or reset. A revision requires another deliberate submission. A failed revision preserves the draft and prior result.</p></div></div></section>
@@ -39,9 +61,34 @@ section{padding:clamp(38px,6vw,84px) 0;border-bottom:1px solid #cdd0da}.split,.c
 <section class="split"><div><small>03 / Interaction system</small><h2>Keep the evidence within reach</h2>
 <p>Desktop puts the brief and findings side by side. On mobile, Brief and Review tabs preserve both views while giving the recommendation room to breathe. A single finding takes priority over a long list.</p>
 <h3>Type, colour and controls</h3><p>Newsreader marks the key thought. Inter carries form labels, evidence and actions. Neutral surfaces and a blue accent work across light and dark themes. Written priorities and warning labels keep meaning available without colour.</p>
-<h3>Implementation</h3><p>React and TypeScript handle the workspace. TensorPass AI Connect 0.1.26 supplies the guest session. The parser checks for source excerpts and expected fields. When the format fails, the app presents readable plain text. Matching words alone cannot establish accuracy.</p></div>
+<h3>When a review fails</h3><p>I kept the previous answer attached to its submitted brief. If a revision fails, the designer can still compare the edited draft with that earlier version and decide whether to spend another review.</p></div>
 <figure class="phone"><a href="mobile.png"><img src="mobile.png" alt="Dark mobile Review tab with the first finding and its evidence"></a><figcaption>03 / Dark theme, 390 px viewport. Saved response.</figcaption></figure></section>
-<section id="live"><small>04 / Production walkthrough</small>
+<section id="development"><small>04 / Development process</small><h2>From a single request to a working review</h2>
+<p>I used AI-assisted development to build the interface in React and TypeScript with Vite. I tested the connection first because the kind of input it accepted would shape the entire workspace.</p>
+<ol class="steps">
+<li><b>01 · Verify the connection</b>I sent a fictional checkout question with a domain-bound public site key. A real guest answer confirmed that the core task could work without a personal provider key.</li>
+<li><b>02 · Build and refine</b>I separated the request code from the interface. Replaying the first saved answer let me refine the warnings, wording comparison and error states without spending a review on every change.</li>
+<li><b>03 · Check the release</b>I added the local screenshot control and tested that the message stayed identical. After 55 automated tests passed, I deployed the static build to GitHub Pages and verified a fresh guest review there.</li>
+</ol></section>
+<section id="architecture"><small>05 / System architecture</small><h2>What crosses the browser boundary?</h2>
+<p>GitHub Pages serves the interface. Studio has no application server or database. The diagram follows one review from the designer’s click to the findings on screen.</p>
+<figure class="route" aria-label="Review request and response">
+<ol>
+<li><small>01 / Browser</small><b>Prepare the brief</b>Studio validates the goal, audience, screen type and description. Preview and submit use the same prompt builder.</li>
+<li><small>02 / TensorPass</small><b>Request a review</b>AI Connect sends the instructions and four fields through the guest gateway to an AI provider. The provider returns text.</li>
+<li><small>03 / Browser</small><b>Check the answer</b>Studio matches excerpts to the submitted brief, checks for unsupported claims and renders findings. Unexpected formats appear as plain text.</li>
+</ol><figcaption><strong>Local image path</strong> · The file picker creates a temporary browser preview. The screenshot never enters the prompt. Removing or replacing it releases the preview.</figcaption>
+</figure>
+<p>The SDK can share site information when it starts. Guest checks may use an IP address and a device fingerprint hash. Providers may use submitted text for training, so I use fictional examples.</p>
+</section>
+<section id="sdk"><small>06 / TensorPass AI Connect SDK integration</small><h2>What the SDK handles</h2>
+<p>AI Connect 0.1.26 supplies the session, reports guest availability and delivers the provider’s answer. Studio decides when to send, how to present the evidence and what to preserve if the request fails.</p>
+<details open><summary>1 · Select a guest session</summary><p>Studio initializes <code>new AiConnect({ siteKey })</code> with the public site key and subscribes to state changes. It accepts the free session only in the SDK’s <code>noWallet</code> state. A connected personal account is never used for this flow.</p></details>
+<details><summary>2 · Submit once and show progress</summary><p>When the designer selects <strong>Review this screen</strong>, Studio rechecks access, takes a snapshot of the brief and calls <code>session.chat()</code>. The first text chunk changes the status to “Receiving feedback…”. The designer can stop the request. Studio also stops waiting after 90 seconds.</p></details>
+<details><summary>3 · Separate a finished answer from a partial reply</summary><p>A filtered, empty or interrupted reply cannot replace the last completed review. Studio keeps the draft and explains what happened. A stopped request may still count. When the guest allowance runs out, the last answer stays available to copy.</p></details>
+<p><a href="https://github.com/Harshgraphicsguide/ai-ux-studio/blob/main/src/review.ts">Inspect the guest session and request code ↗</a></p>
+</section>
+<section id="live"><small>07 / Production walkthrough</small>
 <h2>What happened on GitHub Pages</h2>
 <p>I submitted the checkout brief through TensorPass guest access on the deployed site. Studio displayed all three findings and kept them available when the counter reached zero. Select a screenshot to see it at full size.</p>
 <h3>Preparing the brief</h3><p>These three screens demonstrate the sample setup in a separate tab. Only text went to the model. The image serves as a reference for the designer.</p>
@@ -85,7 +132,7 @@ Suggested: Place Order Now – Total $XX.XX
 Test: Have a tester using a screen reader navigate to and activate the button.
 Verify: What does the screen reader announce when it reaches the button?
 </pre></details></section>
-<section id="evidence"><small>05 / Evidence &amp; limits</small><h2>What I could verify</h2><div class="columns"><div>
+<section id="evidence"><small>08 / Evidence &amp; limits</small><h2>What I could verify</h2><div class="columns"><div>
 <h3>Two checkout runs</h3><p>The earlier React build returned three findings through TensorPass guest access. Two overlapped. I refined the prompt and replayed the saved answer to check the interface. The later production run confirmed that the deployed integration worked. Two runs cannot establish whether prompt changes improved answer quality.</p>
 <h3>55 automated tests</h3><p>Tests cover request content, incomplete answers, guest failures, cancellation and local image handling. Chrome checks at desktop and phone widths exercised the screenshot and replay. No participant sessions or physical phone tests have been run.</p></div>
 <div><h3>What I would test next</h3><ol><li>Before submission, ask a designer what the AI will receive. Record whether they expect image analysis.</li><li>Ask which finding they would act on, and what the brief actually proves about payment.</li><li>In a separate checkout test, ask shoppers to predict the outcome of each label before tapping. Compare predictions with the actual action.</li></ol><p>These are research questions. Task success and impact on checkout behaviour remain unknown.</p></div></div></section>

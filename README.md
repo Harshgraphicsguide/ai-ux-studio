@@ -24,6 +24,58 @@ The [live checkout walkthrough](https://harshgraphicsguide.github.io/ai-ux-studi
 
 The last five screenshots show one production response. The counter reached zero and the findings remained available. The first three demonstrate the input flow in a separate tab.
 
+## Design process
+
+The design question was whether a reviewer could trace a recommendation back to the brief and decide what to test. The [design walkthrough](https://harshgraphicsguide.github.io/ai-ux-studio/case-study/#decisions) shows how three constraints shaped the interface.
+
+| Observation | Design choice |
+| --- | --- |
+| Guest access avoids extension setup and supports text in this flow. | Keep a screenshot beside the four fields for reference. Show the exact outgoing prompt before submission. |
+| The checkout label is visible, but the outcome of tapping it is hidden. | Ask for a description of the interaction and display a source excerpt with each finding. |
+| The first answer assumed an immediate charge. | Flag unsupported payment claims, preserve the original answer and let the designer decide what to verify. |
+
+Desktop pairs the brief and review side by side. Mobile tabs keep both views available. Light and dark themes use written priority labels alongside colour. The hypothesis about how designers use evidence still needs participant testing.
+
+## Development process
+
+1. **Prove the guest path.** Test a fictional checkout prompt through the official SDK before committing to the input flow.
+2. **Build the workspace.** Use AI-assisted development with React, TypeScript and Vite. Separate the [brief and review states](src/App.tsx) from [request handling](src/review.ts) and [finding presentation](src/Result.tsx).
+3. **Iterate on a real answer.** Replay the [first response](tests/checkout.txt) locally. Refine the prompt, check source excerpts and test interrupted requests without repeated live calls.
+4. **Verify and release.** Add the local reference control, verify that the outgoing message is unchanged, run [55 automated tests](tests/studio.test.tsx) and build for GitHub Pages. Compare the [production answer](public/case-study/live-response.txt) with the rendered findings.
+
+## System architecture
+
+GitHub Pages serves a static client. Studio runs in the browser without a custom application server or database.
+
+~~~text
+Browser
+  Screenshot ──► temporary local preview only
+  Four fields ──► validate ──► build prompt ──► preview
+                                  │
+                          explicit submission
+                                  ▼
+                       AI Connect guest session
+                                  │
+                 TensorPass gateway ──► AI provider
+                                            │
+Browser ◄──────── streamed response via SDK ──┘
+  Completed text ──► parse and check ──► findings or plain text
+~~~
+
+The [reference component](src/Reference.tsx) owns the image URL. The prompt builder accepts only the typed brief. The [quality checks](src/quality.ts) flag selected claims and placeholders. An excerpt match alone cannot establish that an inference is true.
+
+## TensorPass AI Connect SDK integration
+
+The app uses [@tensorpass/aiconnect 0.1.26](https://github.com/tensorpass/aiconnect). Follow one submission in the [interactive integration walkthrough](https://harshgraphicsguide.github.io/ai-ux-studio/case-study/#sdk).
+
+| Step | Implementation |
+| --- | --- |
+| Initialize | [main.tsx](src/main.tsx) reads the public site key from `VITE_TENSORPASS_SITE_KEY` and creates `new AiConnect({ siteKey })`. |
+| Select access | [App.tsx](src/App.tsx) subscribes to state changes and rechecks on submit. [access()](src/review.ts) accepts an eligible `free.session` only when the SDK reports `noWallet`. Studio never switches to a personal account. |
+| Request | [request()](src/review.ts) calls `session.chat()` with a single user message containing `prompt(brief)`. The first `onText` chunk updates progress. An abort signal handles cancellation and a 90-second timeout. |
+| Validate | A complete answer requires `finishReason === "stop"`, nonempty text and no tool calls. The parser checks the expected fields and excerpts for one to three findings. Unstructured completed text remains readable. |
+| Recover | An interrupted request leaves the prior review and draft in place. The SDK reports guest availability. At zero remaining, the designer can still edit and copy the work. |
+
 ## Try it locally
 
 Use Node.js 26.5.0 as tested, npm and a modern desktop browser. Run from this directory.
@@ -51,13 +103,11 @@ Opening Studio initializes the SDK. TensorPass can receive site information and 
 
 PNG, JPEG and WebP references up to 10 MB display via a temporary browser URL. There is no image upload, OCR or visual analysis. A replacement, removal, confirmed reset, sample load or page exit releases the reference. Reset cannot recall a request. A stopped or unsuccessful attempt may count.
 
-## Implementation and evidence
+## Tested environment and deployment
 
 React 19.3.1 · TypeScript 7.1.2 · Vite 8.4.5 · [@tensorpass/aiconnect 0.1.26](https://github.com/tensorpass/aiconnect)
 
-- src/main.tsx creates the SDK client. src/review.ts selects only the guest session, constructs the text request and parses one to three findings. A malformed answer falls back to escaped plain text.
-- src/Reference.tsx owns the local image. src/quality.ts flags selected unsupported assumptions. Exact excerpts and warnings cannot establish factual accuracy or accessibility compliance.
-- Windows, Chrome 159, production build and 55 automated tests passed. The earlier live React checkout run used the Windows in-app browser. A later guest submission on GitHub Pages returned three navigable findings. Participant and physical phone testing remain pending.
+The production build and 55 automated tests passed on Windows. Layout checks used Chrome 159. The earlier live React checkout run used the Windows in-app browser. A later guest submission on GitHub Pages returned three navigable findings. Participant and physical phone testing remain pending.
 
 **Earlier local checks** · [Guest recovery](public/case-study/guest.png) · [Input](public/case-study/brief.png) · [Output](public/case-study/review.png) · [Mobile](public/case-study/mobile.png)
 
