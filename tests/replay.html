@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Usability test — saved checkout response</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { createElement } from "react";
+      import { createRoot } from "react-dom/client";
+      import { App } from "../src/App";
+      import { prompt, sample } from "../src/review";
+      import text from "./checkout.txt?raw";
+      import "../src/studio.css";
+      const session = {
+        providerId: "replay",
+        model: "recorded",
+        async chat({ messages, onText, signal }) {
+          if (messages[0].content !== prompt(sample))
+            throw new Error("Use the unchanged sample");
+          onText("Receiving");
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          signal.throwIfAborted();
+          return {
+            message: { role: "assistant", content: text },
+            finishReason: "stop",
+          };
+        },
+      };
+      const connect = () => ({
+        state: { status: "noWallet", free: { session, left: null } },
+        subscribe: () => () => {},
+      });
+      createRoot(document.getElementById("root")).render(
+        createElement(App, { connect }),
+      );
+    </script>
+    <div
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 2;
+        background: #273986;
+        color: white;
+        text-align: center;
+        font: 600 12px/22px system-ui;
+      "
+    >
+      Test replay · Saved checkout response · No AI calls
+    </div>
+    <style>
+      body {
+        padding-top: 22px;
+      }
+      html {
+        scroll-padding-top: 28px;
+      }
+    </style>
+  </body>
+</html>

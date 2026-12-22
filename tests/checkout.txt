@@ -1,0 +1,30 @@
+Priority: High
+Category: Unexpected action
+Finding: “Continue” button immediately places order
+Evidence: Tapping it immediately places the order.
+Impact: First-time shoppers on mobile expect a “Continue” button to take them to a next step or confirmation, not to charge them instantly.
+Change: Change button to explicitly indicate it will place the order
+Current: Continue
+Suggested: Place Order
+Test: Ask 5 first-time users to tap the button and describe what they expect will happen before tapping
+Verify: Do users understand this is the final irreversible step?
+
+Priority: High
+Category: Missing confirmation
+Finding: No order confirmation step before submission
+Evidence: Tapping it immediately places the order.
+Impact: First-time shoppers lose the chance to review their items and total one last time, increasing error and regret.
+Change: Insert a dedicated confirmation modal or screen before order placement
+Test: Observe whether users attempt to review the order after seeing the new confirmation step
+Verify: Does the added step feel predictable rather than frustrating?
+
+Priority: Medium
+Category: Accessibility
+Finding: Button label does not describe its destructive action
+Evidence: A full-width “Continue” button sits below the total.
+Impact: Screen reader users and first-time shoppers receive unclear expectations about what will happen.
+Change: Update button text to be more descriptive
+Current: Continue
+Suggested: Place Order Now – $XX.XX
+Test: Have a visually impaired user navigate the screen using VoiceOver or TalkBack
+Verify: Does the button clearly communicate that it will complete the purchase?
