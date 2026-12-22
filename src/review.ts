@@ -61,11 +61,27 @@ export type Finding = {
 };
 const norm = (v: string) =>
   v
+    .normalize("NFC")
     .toLowerCase()
     .replace(/[“”"‘’']/g, "")
     .replace(/\s+/g, " ")
     .trim();
+// Match complete words at the edges of a literal excerpt. Punctuation
+// (e.g. a currency sign or a sentence-ending period) may touch other text.
+function cited(excerpt: string, fields: string[]) {
+  const value = norm(excerpt);
+  if (!value) return false;
+  const word = String.raw`[\p{L}\p{M}\p{N}\p{Pc}]`;
+  const start = /^[\p{L}\p{M}\p{N}\p{Pc}]/u.test(value)
+    ? "(?<!" + word + ")"
+    : "";
+  const end = /[\p{L}\p{M}\p{N}\p{Pc}]$/u.test(value) ? "(?!" + word + ")" : "";
+  const literal = value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = new RegExp(start + literal + end, "u");
+  return fields.some((field) => match.test(field));
+}
 export function parse(text: string, brief: Brief): Finding[] {
+  const fields = Object.values(brief).map(norm);
   const parts = text
     .replace(/\r/g, "")
     .replace(/\*\*/g, "")
@@ -102,9 +118,6 @@ export function parse(text: string, brief: Brief): Finding[] {
     const priority = (["High", "Medium", "Low"] as const).find(
       (p) => p.toLowerCase() === f.priority?.toLowerCase(),
     );
-    const cited = (v: string) =>
-      norm(v).length > 0 &&
-      Object.values(brief).some((value) => norm(value).includes(norm(v)));
     if (
       !priority ||
       ![
@@ -116,13 +129,14 @@ export function parse(text: string, brief: Brief): Finding[] {
         "test",
         "verify",
       ].every((k) => f[k]?.length && f[k].length <= 700) ||
-      !cited(f.evidence)
+      !cited(f.evidence, fields)
     )
       return [];
     if (
       f.current &&
       f.suggested &&
-      (!cited(f.current) || [f.current, f.suggested].some((v) => v.length > 30))
+      ([f.current, f.suggested].some((v) => v.length > 30) ||
+        !cited(f.current, fields))
     ) {
       delete f.current;
       delete f.suggested;

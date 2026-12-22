@@ -336,6 +336,95 @@ describe("Captured guest review", () => {
   it("never calls a price like $14.90 a placeholder", () =>
     expect(placeholder("Pay $14.90")).toBe(false));
 });
+describe("Review evidence boundaries", () => {
+  it.each(["Discontinue", "Continued", "Continue2", "éContinue", "Continue_1"])(
+    "does not cite Continue inside %s",
+    (label) => {
+      const brief = { ...sample, description: `The button reads “${label}”.` };
+      expect(parse(finding, brief)).toEqual([]);
+    },
+  );
+  it("keeps valid evidence but hides a partial current label", () => {
+    const brief = { ...sample, description: "Choose Discontinue." };
+    const [item] = parse(
+      finding.replace("Evidence: Continue", "Evidence: Discontinue"),
+      brief,
+    );
+    expect(item.evidence).toBe("Discontinue");
+    expect(item.current).toBeUndefined();
+    expect(item.suggested).toBeUndefined();
+  });
+  it("finds a later complete label and treats punctuation literally", () => {
+    const brief = {
+      ...sample,
+      description: "Discontinue or CONTINUE? Price $5.00.",
+    };
+    expect(
+      parse(finding.replace("Evidence: Continue", "Evidence: $5.00"), brief)[0]
+        .current,
+    ).toBe("Continue");
+    expect(
+      parse(finding.replace("Evidence: Continue", "Evidence: $5X00"), brief),
+    ).toEqual([]);
+  });
+});
+
+describe("Payment contradictions", () => {
+  const item = {
+    ...parse(finding, sample)[0],
+    impact: "Tapping the button will charge the shopper immediately.",
+    verify: "Is the action clear?",
+  };
+  it.each([
+    "No payment is taken at this step.",
+    "We do not charge your card until delivery.",
+    "Your card won’t be charged today.",
+    "There is no immediate charge.",
+    "Payment is not collected here.",
+    "We don't take payment at checkout.",
+    "Payment won't be processed until delivery.",
+    "The shopper pays later.",
+  ])("flags a charge claim against %s", (description) => {
+    expect(cautions(item, { ...sample, description }).join(" ")).toMatch(
+      /payment timing/i,
+    );
+  });
+  it("shows the warning in the review and includes it in copied text", () => {
+    const output = {
+      brief: {
+        ...sample,
+        description: "Continue. No payment is taken at this step.",
+      },
+      text: item.impact,
+      findings: [item],
+    };
+    render(<Result output={output} />);
+    expect(screen.getByText(/payment timing/i)).toBeTruthy();
+    expect(copyReview(output)).toContain("payment timing");
+    expect(copyReview(output).endsWith(item.impact)).toBe(true);
+  });
+  it.each([
+    "Payment is collected now.",
+    "Payment is not refundable. The card is charged now.",
+    "No confirmation is needed. Your card is charged immediately.",
+  ])("accepts supported payment in %s", (description) => {
+    expect(cautions(item, { ...sample, description })).toEqual([]);
+  });
+  it.each([
+    "No payment is taken here.",
+    "Does this charge the shopper?",
+    "The shopper pays later.",
+    "The action is unclear.",
+  ])("does not warn on %s", (impact) => {
+    expect(
+      cautions(
+        { ...item, impact },
+        { ...sample, description: "No payment is taken here." },
+      ),
+    ).toEqual([]);
+  });
+});
+
 describe("Local screenshot", () => {
   afterEach(() => {
     vi.unstubAllGlobals();

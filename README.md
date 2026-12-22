@@ -107,7 +107,7 @@ PNG, JPEG and WebP references up to 10 MB display via a temporary browser URL. T
 
 React 19.3.1 · TypeScript 7.1.2 · Vite 8.4.5 · [@tensorpass/aiconnect 0.1.26](https://github.com/tensorpass/aiconnect)
 
-The production build and 55 automated tests passed on Windows. Layout checks used Chrome 159. The earlier live React checkout run used the Windows in-app browser. A later guest submission on GitHub Pages returned three navigable findings. Participant and physical phone testing remain pending.
+The production build and 78 automated tests passed on Windows. The latest 23 regression cases cover whole-word matching and English payment timing warnings, including copied reviews. These checks are heuristic. Layout checks used Chrome 159. The earlier live React checkout run used the Windows in-app browser. A later guest submission on GitHub Pages returned three navigable findings. Participant and physical phone testing remain pending.
 
 **Earlier local checks** · [Guest recovery](public/case-study/guest.png) · [Input](public/case-study/brief.png) · [Output](public/case-study/review.png) · [Mobile](public/case-study/mobile.png)
 

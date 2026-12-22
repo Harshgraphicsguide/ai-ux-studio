@@ -26,7 +26,7 @@ I added payment and reversibility cautions, carried them into copied reviews and
 
 ## Evidence and next steps
 
-The updated app passed 55 automated tests. Desktop and mobile Chrome replays used the saved response through the local test route. The SDK withheld guest access in automated production checks. A later [live checkout submission on GitHub Pages](https://harshgraphicsguide.github.io/ai-ux-studio/case-study/#live) returned two high-priority findings and one medium-priority finding. Studio flagged the placeholder price in the [production response](public/case-study/live-response.txt) and retained the review when the guest allowance reached zero. These two runs cannot establish a change in prompt quality.
+The initial release passed 55 automated tests. After testing partial-word citations and conflicting payment claims, I added 23 regression cases for a total of 78. Desktop and mobile Chrome replays used the saved response through the local test route. The SDK withheld guest access in automated production checks. A later [live checkout submission on GitHub Pages](https://harshgraphicsguide.github.io/ai-ux-studio/case-study/#live) returned two high-priority findings and one medium-priority finding. Studio flagged the placeholder price in the [production response](public/case-study/live-response.txt) and retained the review when the guest allowance reached zero. These two runs cannot establish a change in prompt quality.
 
 In a later session, ask what leaves the browser, which advice the designer trusts and what evidence supports it. Separately, ask shoppers to predict the effect of each label before tapping. No participant feedback or conversion change has been measured.
 
