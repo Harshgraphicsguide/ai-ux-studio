@@ -7,12 +7,24 @@
 section{padding:clamp(38px,6vw,84px) 0;border-bottom:1px solid #cdd0da}.split,.cover,.columns{display:grid;gap:6%;grid-template-columns:1fr 1fr;align-items:center}.cover{grid-template-columns:1.65fr 1fr}.columns{align-items:start}.cover p{font-size:20px;max-width:48ch}figure{margin:30px 0 0}img{display:block;width:100%;border-radius:13px;border:1px solid #d3d6df}figcaption,dd,footer{font-size:14px;line-height:1.55;color:#515866}figcaption{margin:12px 0}dd{margin:5px 0 16px}.paper{background:#e2e7fe;border-radius:24px;padding:10%;margin:0}.paper img{transform:rotate(3deg);box-shadow:0 16px 35px #16227321}.phone{width:min(100%,340px);margin:auto}.phone img{border-radius:24px}.ink{background:#1c202b;color:white;padding:clamp(20px,4vw,50px);border-radius:20px;margin-top:36px}.ink small{color:#b3bfff}.ink p{font:400 clamp(28px,4vw,52px)/1.14 News,Georgia;margin:16px 0 0}.ink strong{color:#a8bbff;font-weight:500}h3{font-size:19px;margin:24px 0 4px}h3+p{margin-top:6px}li{margin:12px 0}ol{padding-left:22px}footer{padding-bottom:52px}
 @media(max-width:760px){.split,.cover,.columns{display:block}.paper,.phone{margin:30px auto 0}.paper{max-width:370px}.cover p{font-size:18px}body{font-size:16px}header{gap:6px}h1{font-size:clamp(42px,12vw,68px)}}
 @media print{section{padding:20px 0;break-inside:avoid}body{font-size:12px}h1{font-size:54px}h2{font-size:34px}.phone{max-width:200px}img{max-height:420px;object-fit:contain}a{color:inherit}}
+
+.captures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-bottom:36px}
+.captures figure{margin:12px 0 0}
+.captures strong{display:block;color:#202431;margin-bottom:5px;font-size:16px}
+.captures a{display:block;border-radius:13px}
+.captures a:hover img{border-color:#304cdc}
+.captures img{background:#eceef5}
+#live h3{margin-top:40px}
+#live details{padding:20px;border:1px solid #cdd0da;border-radius:12px}
+#live summary{cursor:pointer;color:#2944ca;font-weight:600}
+#live pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 Inter,Arial,sans-serif}
+@media(max-width:760px){.captures{grid-template-columns:1fr;max-width:410px;margin:16px auto 32px;gap:10px}}
 </style></head><body>
-<header><b>AI UX Studio</b><nav><a href="#decisions">Decisions</a><a href="#evidence">Evidence</a><a href="../index.html">Open Studio ↗</a></nav></header>
+<header><b>AI UX Studio</b><nav><a href="#decisions">Decisions</a><a href="#live">Live review</a><a href="#evidence">Evidence</a><a href="../index.html">Open Studio ↗</a></nav></header>
 <main>
 <section class="cover"><div><small>Product design &amp; development · Harsh Joshi</small>
 <h1>What does<br><em>“Continue”</em> do?</h1>
-<p>On this checkout screen, it places an order. The AI spotted the ambiguous label. It also assumed the shopper would be charged immediately. Only one of those claims came from the brief.</p>
+<p>On this checkout screen, it places an order. In the first local review, the AI spotted the ambiguous label. It also assumed the shopper would be charged immediately. Only one of those claims came from the brief.</p>
 <p>I built AI UX Studio to help designers tell the difference before acting on a recommendation.</p></div>
 <figure class="paper"><img src="checkout.png" alt="Fictional Folio checkout with two items, a total of $24 and a Continue button"></figure></section>
 <section id="decisions"><div class="columns"><div><small>01 / The task</small><h2>One screen, one decision</h2><p>A designer preparing for critique needs a specific risk to investigate. For a founder or a small team without a second reviewer, a convincing explanation can be hard to challenge.</p></div>
@@ -29,8 +41,52 @@ section{padding:clamp(38px,6vw,84px) 0;border-bottom:1px solid #cdd0da}.split,.c
 <h3>Type, colour and controls</h3><p>Newsreader marks the key thought. Inter carries form labels, evidence and actions. Neutral surfaces and a blue accent work across light and dark themes. Written priorities and warning labels keep meaning available without colour.</p>
 <h3>Implementation</h3><p>React and TypeScript handle the workspace. TensorPass AI Connect 0.1.26 supplies the guest session. The parser checks for source excerpts and expected fields. When the format fails, the app presents readable plain text. Matching words alone cannot establish accuracy.</p></div>
 <figure class="phone"><a href="mobile.png"><img src="mobile.png" alt="Dark mobile Review tab with the first finding and its evidence"></a><figcaption>03 / Dark theme, 390 px viewport. Saved response.</figcaption></figure></section>
-<section id="evidence"><small>04 / Evidence &amp; limits</small><h2>What I could verify</h2><div class="columns"><div>
-<h3>One live checkout review</h3><p>The earlier React build returned three findings through TensorPass guest access. Two overlapped. I refined the prompt and replayed the saved answer to check the interface. The replay cannot tell me whether the new prompt improves future answers.</p>
+<section id="live"><small>04 / Production walkthrough</small>
+<h2>What happened on GitHub Pages</h2>
+<p>I submitted the checkout brief through TensorPass guest access on the deployed site. Studio displayed all three findings and kept them available when the counter reached zero. Select a screenshot to see it at full size.</p>
+<h3>Preparing the brief</h3><p>These three screens demonstrate the sample setup in a separate tab. Only text went to the model. The image serves as a reference for the designer.</p>
+<div class="captures"><figure><a href="01-Checkout-brief.jpg"><img loading="lazy" src="01-Checkout-brief.jpg" alt="Open full screenshot of checkout brief"></a><figcaption><strong>01 · Checkout brief</strong>The final tap places an order. That detail comes from the designer.</figcaption></figure><figure><a href="02-Local-reference.jpg"><img loading="lazy" src="02-Local-reference.jpg" alt="Open full screenshot of local reference"></a><figcaption><strong>02 · Local reference</strong>The fictional Folio screen stays in the tab while the designer writes.</figcaption></figure><figure><a href="03-Text-preview.jpg"><img loading="lazy" src="03-Text-preview.jpg" alt="Open full screenshot of text preview"></a><figcaption><strong>03 · Text preview</strong>The preview shows exactly which instructions and notes will leave the browser.</figcaption></figure></div>
+<h3>Three findings, one change to test first</h3>
+<p>The first two findings point to the same uncertainty. I would test “Place Order” before adding a confirmation screen. That changes one label and lets us ask shoppers what they expect the next tap to do.</p>
+<div class="captures"><figure><a href="04-Predictability.jpg"><img loading="lazy" src="04-Predictability.jpg" alt="Open full screenshot of predictability"></a><figcaption><strong>04 · Predictability</strong>High priority. The AI suggests a confirmation step. That would add a tap.</figcaption></figure><figure><a href="05-Label-comparison.jpg"><img loading="lazy" src="05-Label-comparison.jpg" alt="Open full screenshot of label comparison"></a><figcaption><strong>05 · Label comparison</strong>High priority. “Place Order” makes the outcome explicit before the shopper taps.</figcaption></figure><figure><a href="06-Placeholder-warning.jpg"><img loading="lazy" src="06-Placeholder-warning.jpg" alt="Open full screenshot of placeholder warning"></a><figcaption><strong>06 · Placeholder warning</strong>Medium priority. Studio flags the placeholder and hides the unreliable comparison.</figcaption></figure></div>
+<h3>Where the model overreached</h3>
+<p>The brief never specified the accessible name or the order total. The AI suggested “Place Order Now – Total $XX.XX”. Studio caught the placeholder and withheld the comparison. The accessibility claim still needs a screen reader check.</p>
+<div class="captures"><figure><a href="07-Original-response.jpg"><img loading="lazy" src="07-Original-response.jpg" alt="Open full screenshot of original response"></a><figcaption><strong>07 · Original response</strong>The full response preserves the model’s wording for inspection.</figcaption></figure><figure><a href="08-Dark-mode.jpg"><img loading="lazy" src="08-Dark-mode.jpg" alt="Open full screenshot of dark mode"></a><figcaption><strong>08 · Dark mode</strong>The same wording comparison in the dark theme.</figcaption></figure><div><h3>Inspect the evidence</h3><p>The final five screenshots show the same completed production review. Switching findings, expanding the answer and changing theme required no further requests.</p><p><a href="live-response.txt">Open the response as text ↗</a></p></div></div>
+<details><summary>Read the full AI response</summary><pre>Priority: High
+Category: Predictability
+Finding: Immediate order placement without confirmation
+Evidence: Tapping it immediately places the order.
+Impact: First-time shoppers on mobile may feel anxious or lose control because the checkout is not predictable.
+Change: Add a dedicated order review and confirmation step before the final submission.
+Current:
+Suggested:
+Test: Ask the user to tap the button at the bottom of the checkout screen.
+Verify: Before tapping, what do you expect will happen when you tap “Continue”?
+
+Priority: High
+Category: Clarity
+Finding: “Continue” label misleading for final action
+Evidence: A full-width “Continue” button sits below the total.
+Impact: First-time shoppers may not realize this is the final step that places the order, violating the goal to make checkout clear.
+Change: Change button label to clearly indicate it will place the order.
+Current: Continue
+Suggested: Place Order
+Test: Ask the user to read the button and say what they think it does.
+Verify: What will happen after you tap this button?
+
+Priority: Medium
+Category: Accessibility
+Finding: Missing explicit action label for screen reader users
+Evidence: A full-width “Continue” button sits below the total.
+Impact: Users relying on assistive technology cannot easily understand that this button finalizes the purchase.
+Change: Ensure the button has a clear, descriptive accessible name.
+Current: Continue
+Suggested: Place Order Now – Total $XX.XX
+Test: Have a tester using a screen reader navigate to and activate the button.
+Verify: What does the screen reader announce when it reaches the button?
+</pre></details></section>
+<section id="evidence"><small>05 / Evidence &amp; limits</small><h2>What I could verify</h2><div class="columns"><div>
+<h3>Two checkout runs</h3><p>The earlier React build returned three findings through TensorPass guest access. Two overlapped. I refined the prompt and replayed the saved answer to check the interface. The later production run confirmed that the deployed integration worked. Two runs cannot establish whether prompt changes improved answer quality.</p>
 <h3>55 automated tests</h3><p>Tests cover request content, incomplete answers, guest failures, cancellation and local image handling. Chrome checks at desktop and phone widths exercised the screenshot and replay. No participant sessions or physical phone tests have been run.</p></div>
 <div><h3>What I would test next</h3><ol><li>Before submission, ask a designer what the AI will receive. Record whether they expect image analysis.</li><li>Ask which finding they would act on, and what the brief actually proves about payment.</li><li>In a separate checkout test, ask shoppers to predict the outcome of each label before tapping. Compare predictions with the actual action.</li></ol><p>These are research questions. Task success and impact on checkout behaviour remain unknown.</p></div></div></section>
 </main><footer>Harsh Joshi · AI UX Studio<a href="#decisions">Back to design decisions ↑</a></footer></body></html>

@@ -1,0 +1,32 @@
+Priority: High
+Category: Predictability
+Finding: Immediate order placement without confirmation
+Evidence: Tapping it immediately places the order.
+Impact: First-time shoppers on mobile may feel anxious or lose control because the checkout is not predictable.
+Change: Add a dedicated order review and confirmation step before the final submission.
+Current:
+Suggested:
+Test: Ask the user to tap the button at the bottom of the checkout screen.
+Verify: Before tapping, what do you expect will happen when you tap “Continue”?
+
+Priority: High
+Category: Clarity
+Finding: “Continue” label misleading for final action
+Evidence: A full-width “Continue” button sits below the total.
+Impact: First-time shoppers may not realize this is the final step that places the order, violating the goal to make checkout clear.
+Change: Change button label to clearly indicate it will place the order.
+Current: Continue
+Suggested: Place Order
+Test: Ask the user to read the button and say what they think it does.
+Verify: What will happen after you tap this button?
+
+Priority: Medium
+Category: Accessibility
+Finding: Missing explicit action label for screen reader users
+Evidence: A full-width “Continue” button sits below the total.
+Impact: Users relying on assistive technology cannot easily understand that this button finalizes the purchase.
+Change: Ensure the button has a clear, descriptive accessible name.
+Current: Continue
+Suggested: Place Order Now – Total $XX.XX
+Test: Have a tester using a screen reader navigate to and activate the button.
+Verify: What does the screen reader announce when it reaches the button?
